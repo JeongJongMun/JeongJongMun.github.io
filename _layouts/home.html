@@ -24,8 +24,44 @@ refactor: true
 
 {% assign sort_keys = sort_keys | sort %}
 
-<div id="home-filter" class="d-flex">
-  <div class="cat-chips" role="group" aria-label="카테고리">
+<!-- Tag buttons: same ordering. A post can have several tags, so groups come from all tags of all posts. -->
+
+{% assign all_tags = '' | split: '' %}
+
+{% for post in posts %}
+  {% assign all_tags = all_tags | concat: post.tags %}
+{% endfor %}
+
+{% assign tag_groups = all_tags | group_by_exp: 'item', 'item' %}
+{% assign tag_keys = '' | split: '' %}
+
+{% for group in tag_groups %}
+  {% if group.name and group.name != '' %}
+    {% assign key = 9999 | minus: group.size | append: group.name %}
+    {% assign tag_keys = tag_keys | push: key %}
+  {% endif %}
+{% endfor %}
+
+{% assign tag_keys = tag_keys | sort %}
+
+<div id="home-filter">
+  <div class="filter-top">
+    <div class="mode-toggle" role="group" aria-label="분류 기준">
+      <button type="button" class="mode-btn" data-mode="category" aria-pressed="true">카테고리</button>
+      <button type="button" class="mode-btn" data-mode="tag" aria-pressed="false">태그</button>
+    </div>
+
+    <div class="view-toggle" role="group" aria-label="보기 방식">
+      <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-label="목록 보기">
+        <i class="fas fa-list fa-fw"></i>
+      </button>
+      <button type="button" class="view-btn" data-view="card" aria-pressed="false" aria-label="카드 보기">
+        <i class="fas fa-table-cells-large fa-fw"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="cat-chips" data-mode="category" role="group" aria-label="카테고리">
     <button type="button" class="cat-chip" data-category="" aria-pressed="true">
       전체 <span>{{ posts.size }}</span>
     </button>
@@ -39,13 +75,18 @@ refactor: true
     {% endfor %}
   </div>
 
-  <div class="view-toggle" role="group" aria-label="보기 방식">
-    <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-label="목록 보기">
-      <i class="fas fa-list fa-fw"></i>
+  <div class="cat-chips" data-mode="tag" role="group" aria-label="태그" hidden>
+    <button type="button" class="tag-chip" data-tag="" aria-pressed="true">
+      전체 <span>{{ posts.size }}</span>
     </button>
-    <button type="button" class="view-btn" data-view="card" aria-pressed="false" aria-label="카드 보기">
-      <i class="fas fa-table-cells-large fa-fw"></i>
-    </button>
+    {% for key in tag_keys %}
+      {% assign name = key | slice: 4, key.size %}
+      {% assign count = key | slice: 0, 4 | plus: 0 %}
+      {% assign count = 9999 | minus: count %}
+      <button type="button" class="tag-chip" data-tag="{{ name | escape }}" aria-pressed="false">
+        {{ name | escape }} <span>{{ count }}</span>
+      </button>
+    {% endfor %}
   </div>
 </div>
 
@@ -58,7 +99,7 @@ refactor: true
       <ul>
         {% for post in pinned %}
           {% assign category = post.categories | last %}
-          <li data-category="{{ category | escape }}">
+          <li data-category="{{ category | escape }}" data-tags="|{{ post.tags | join: '|' | escape }}|">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
             <span class="row-cat">{{ labels[category] | default: category | escape }}</span>
@@ -85,7 +126,7 @@ refactor: true
       {% assign current_year = year %}
     {% endif %}
 
-    <li data-category="{{ category | escape }}">
+    <li data-category="{{ category | escape }}" data-tags="|{{ post.tags | join: '|' | escape }}|">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       <span class="row-cat">{{ labels[category] | default: category | escape }}</span>
@@ -103,7 +144,7 @@ refactor: true
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
-    <article class="card-wrapper card" data-category="{{ post.categories | last | escape }}">
+    <article class="card-wrapper card" data-category="{{ post.categories | last | escape }}" data-tags="|{{ post.tags | join: '|' | escape }}|">
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
         {% assign card_body_col = '12' %}
 
@@ -175,23 +216,53 @@ refactor: true
   (function ()
   {
     const root = document.documentElement;
-    const chips = document.querySelectorAll('#home-filter .cat-chip');
+    const chips = document.querySelectorAll('#home-filter .cat-chip, #home-filter .tag-chip');
+    const chipGroups = document.querySelectorAll('#home-filter .cat-chips');
+    const modeButtons = document.querySelectorAll('#home-filter .mode-btn');
     const viewButtons = document.querySelectorAll('#home-filter .view-btn');
     const items = document.querySelectorAll('#post-rows li[data-category], #post-list article[data-category]');
     const yearGroups = document.querySelectorAll('#post-rows .year-group');
 
-    function selectCategory(selected)
+    /* Tag chips carry data-tag, category chips data-category; the attribute name is the mode. */
+    function chipMode(chip)
     {
-      const category = selected.dataset.category;
+      return 'tag' in chip.dataset ? 'tag' : 'category';
+    }
+
+    function select(selected)
+    {
+      const mode = chipMode(selected);
+      const value = selected.dataset[mode];
 
       for (const chip of chips)
       {
         chip.setAttribute('aria-pressed', String(chip === selected));
       }
 
+      for (const button of modeButtons)
+      {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      }
+
+      for (const group of chipGroups)
+      {
+        group.hidden = group.dataset.mode !== mode;
+      }
+
       for (const item of items)
       {
-        item.hidden = category !== '' && item.dataset.category !== category;
+        if (value === '')
+        {
+          item.hidden = false;
+        }
+        else if (mode === 'tag')
+        {
+          item.hidden = !item.dataset.tags.includes('|' + value + '|');
+        }
+        else
+        {
+          item.hidden = item.dataset.category !== value;
+        }
       }
 
       for (const group of yearGroups)
@@ -217,11 +288,37 @@ refactor: true
       }
     }
 
+    /* Mirror the selection in the address without adding history entries: ?category=, ?tag= or nothing for 전체. */
+    function selectAndUpdateUrl(chip)
+    {
+      const mode = chipMode(chip);
+      const params = new URLSearchParams();
+
+      select(chip);
+
+      if (chip.dataset[mode] !== '')
+      {
+        params.set(mode, chip.dataset[mode]);
+      }
+
+      const query = params.toString();
+
+      history.replaceState(null, '', location.pathname + (query === '' ? '' : '?' + query));
+    }
+
     for (const chip of chips)
     {
       chip.addEventListener('click', function ()
       {
-        selectCategory(chip);
+        selectAndUpdateUrl(chip);
+      });
+    }
+
+    for (const button of modeButtons)
+    {
+      button.addEventListener('click', function ()
+      {
+        selectAndUpdateUrl(document.querySelector('#home-filter .cat-chips[data-mode="' + button.dataset.mode + '"] > button'));
       });
     }
 
@@ -245,5 +342,19 @@ refactor: true
 
     /* The <head> script already applied the saved view; sync the toggle buttons with it. */
     setView(root.dataset.homeView === 'card' ? 'card' : 'list');
+
+    /* Restore ?category= or ?tag= from the address; an unknown name keeps the default (category, 전체). */
+    const params = new URLSearchParams(location.search);
+
+    for (const chip of chips)
+    {
+      const mode = chipMode(chip);
+
+      if (chip.dataset[mode] !== '' && params.get(mode) === chip.dataset[mode])
+      {
+        select(chip);
+        break;
+      }
+    }
   })();
 </script>
