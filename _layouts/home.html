@@ -24,7 +24,7 @@ refactor: true
 
 {% assign sort_keys = sort_keys | sort %}
 
-<div id="home-filter" class="d-flex align-items-start">
+<div id="home-filter" class="d-flex">
   <div class="cat-chips" role="group" aria-label="카테고리">
     <button type="button" class="cat-chip" data-category="" aria-pressed="true">
       전체 <span>{{ posts.size }}</span>
@@ -243,7 +243,7 @@ refactor: true
       });
     }
 
-    // The <head> script already applied the saved view; sync the toggle buttons with it.
+    /* The <head> script already applied the saved view; sync the toggle buttons with it. */
     setView(root.dataset.homeView === 'card' ? 'card' : 'list');
   })();
 </script>
