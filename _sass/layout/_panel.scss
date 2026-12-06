@@ -63,6 +63,8 @@
 
     &:hover {
       @extend %link-hover;
+
+      margin-bottom: -1px; /* Avoid jumping */
     }
 
     @extend %no-bottom-border;

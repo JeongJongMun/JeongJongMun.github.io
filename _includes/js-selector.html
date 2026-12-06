@@ -22,7 +22,6 @@
 
 {% if page.layout == 'home'
   or page.layout == 'post'
-  or page.layout == 'tag'
 %}
   {% assign locale = include.lang | split: '-' | first %}
 
@@ -52,8 +51,6 @@
 {% case page.layout %}
   {% when 'home', 'post', 'page' %}
     {% assign js = page.layout %}
-  {% when 'tag' %}
-    {% assign js = 'misc' %}
   {% else %}
     {% assign js = 'commons' %}
 {% endcase %}
