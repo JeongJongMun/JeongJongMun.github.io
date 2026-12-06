@@ -4,7 +4,7 @@ slug: cpp-const-constexpr-consteval-constinit
 description: "const, constexpr, consteval, constinit에 대해 정리했습니다."
 writer: Langerak
 date: 2026-10-25 12:00:00 +0800
-categories: [C++]
+categories: [Programming Language]
 tags: [C++]
 pin: false
 math: true
