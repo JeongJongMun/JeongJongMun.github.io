@@ -104,6 +104,137 @@
   }
 } /* #post-list */
 
+/* List view is the default; <html data-home-view="card"> switches to cards */
+html:not([data-home-view='card']) #post-list,
+[data-home-view='card'] #post-rows {
+  display: none;
+}
+
+#home-filter {
+  gap: 0.75rem;
+  margin-top: 2rem;
+
+  @include bp.lg {
+    margin-top: 2.5rem;
+  }
+}
+
+.cat-chips {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.view-toggle {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.cat-chip,
+.view-btn {
+  color: var(--text-muted-color);
+  background: none;
+  border: 1px solid var(--btn-border-color);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  padding: 0.2rem 0.75rem;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+
+  &:hover {
+    color: var(--text-color);
+    background-color: var(--sidebar-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--link-color);
+    border-color: var(--link-color);
+  }
+}
+
+.cat-chip {
+  white-space: nowrap;
+
+  span {
+    font-variant-numeric: tabular-nums;
+    margin-left: 0.15rem;
+    opacity: 0.75;
+  }
+}
+
+.view-btn {
+  padding: 0.2rem 0.5rem;
+}
+
+#post-rows {
+  margin-top: 1.5rem;
+
+  .year-group {
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    color: var(--heading-color);
+    font-size: 1.25rem;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  time,
+  .row-cat {
+    flex: none;
+    color: var(--text-muted-color);
+    font-size: 0.85rem;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    @extend %text-ellipsis;
+
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--text-color);
+
+    &:hover {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+  }
+
+  .row-cat {
+    @extend %text-ellipsis;
+
+    max-width: 35%;
+    text-align: right;
+  }
+} /* #post-rows */
+
 .pagination {
   color: var(--text-color);
   font-family: Lato, sans-serif;

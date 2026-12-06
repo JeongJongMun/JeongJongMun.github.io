@@ -108,6 +108,22 @@
     } catch (e) {}
   </script>
 
+  {% if page.layout == 'home' %}
+    <!-- Restore the saved home view (list or card) before the first paint -->
+    <script>
+      try
+      {
+        if (localStorage.getItem('home-view') === 'card')
+        {
+          document.documentElement.dataset.homeView = 'card';
+        }
+      }
+      catch (e)
+      {
+      }
+    </script>
+  {% endif %}
+
   <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
 
   {% include js-selector.html lang=lang %}
