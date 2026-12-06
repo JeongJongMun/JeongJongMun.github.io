@@ -4,7 +4,7 @@ slug: effective-cpp-7-templates-2
 description: "템플릿으로 만든 기본 클래스의 이름에 접근하는 방법과, 매개변수에 독립적인 코드를 분리해 코드 부풀림을 줄이는 방법을 정리했습니다."
 writer: Langerak
 date: 2026-05-28 12:00:00 +0800
-categories: [Book, Effective C++]
+categories: [Effective C++]
 tags: [C++]
 pin: false
 math: true

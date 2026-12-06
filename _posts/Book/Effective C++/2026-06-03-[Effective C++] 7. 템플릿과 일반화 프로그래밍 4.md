@@ -4,7 +4,7 @@ slug: effective-cpp-7-templates-4
 description: "타입 정보를 컴파일 타임에 활용하는 특성정보(traits) 클래스와, 템플릿 메타프로그래밍의 개념을 정리했습니다."
 writer: Langerak
 date: 2026-06-03 12:00:00 +0800
-categories: [Book, Effective C++]
+categories: [Effective C++]
 tags: [C++]
 pin: false
 math: true

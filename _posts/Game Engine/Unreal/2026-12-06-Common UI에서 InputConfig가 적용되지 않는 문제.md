@@ -4,7 +4,7 @@ slug: unreal-common-ui-input-config
 description: "Common UI 위젯의 InputConfig가 적용되지 않아 인게임 클릭이 간헐적으로 인식되지 않은 문제의 원인과 해결 방법을 정리했습니다."
 writer: Langerak
 date: 2026-12-06 00:00:00 +0800
-categories: [Game Engine, Unreal]
+categories: [Unreal]
 tags: [Unreal, Trouble Shooting]
 pin: false
 math: true

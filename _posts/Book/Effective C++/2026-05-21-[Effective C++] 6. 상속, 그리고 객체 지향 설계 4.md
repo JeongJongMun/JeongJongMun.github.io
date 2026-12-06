@@ -4,7 +4,7 @@ slug: effective-cpp-6-inheritance-4
 description: "private 상속이 is-a가 아닌 구현 관계를 뜻한다는 점과, 다중 상속을 신중하게 써야 하는 이유를 정리했습니다."
 writer: Langerak
 date: 2026-05-21 12:00:00 +0800
-categories: [Book, Effective C++]
+categories: [Effective C++]
 tags: [C++]
 pin: false
 math: true

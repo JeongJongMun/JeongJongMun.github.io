@@ -4,7 +4,7 @@ slug: effective-cpp-2-constructors-destructors-1
 description: "컴파일러가 몰래 만들어내는 생성자, 소멸자, 대입 연산자의 동작과, 이들이 필요 없을 때 생성을 막는 방법을 정리했습니다."
 writer: Langerak
 date: 2026-03-18 12:00:00 +0800
-categories: [Book, Effective C++]
+categories: [Effective C++]
 tags: [C++]
 pin: false
 math: true
