@@ -47,9 +47,5 @@
       attributes: true,
       attributeFilter: ['data-mode']
     });
-
-    /* Following the OS (no data-mode attribute): the media query flips
-       without any attribute change. */
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fade);
   })();
 </script>
