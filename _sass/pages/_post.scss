@@ -510,4 +510,9 @@ h4 {
   color: var(--text-muted-color);
   font-size: 0.8em;
   font-weight: normal;
+
+  &.inline {
+    display: inline;
+    margin-right: 0.25rem;
+  }
 }

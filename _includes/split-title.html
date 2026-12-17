@@ -3,7 +3,12 @@
 {%- if first_char == '[' and t contains '] ' -%}
   {%- assign prefix = t | split: '] ' | first | append: '] ' -%}
   {%- if include.series -%}
-    <span class="title-series">{{ prefix | remove_first: '[' | remove: '] ' }}</span>
+    {%- assign series = prefix | remove_first: '[' | remove: '] ' -%}
+    {%- if include.inline -%}
+      <span class="title-series inline">{{ site.data.category-labels[series] | default: series }}</span>
+    {%- else -%}
+      <span class="title-series">{{ series }}</span>
+    {%- endif -%}
   {%- endif -%}
   {{ t | remove_first: prefix }}
 {%- else -%}
