@@ -97,7 +97,7 @@ script_includes:
 
   {% if enable_toc %}
     <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
-      <span class="label text-truncate">{{ page.title }}</span>
+      <span class="label text-truncate">{% include split-title.html title=page.title %}</span>
       <button type="button" class="toc-trigger btn me-1">
         <i class="fa-solid fa-list-ul fa-fw"></i>
       </button>
@@ -129,7 +129,7 @@ script_includes:
       <div class="post-meta mb-3">
         <i class="far fa-folder-open fa-fw me-1"></i>
         {% for category in page.categories %}
-          <a href="{{ '/' | relative_url }}?category={{ category | url_encode }}">{{ category }}</a>
+          <a href="{{ '/' | relative_url }}?category={{ category | url_encode }}">{{ site.data.category-labels[category] | default: category }}</a>
           {%- unless forloop.last -%},{%- endunless -%}
         {% endfor %}
       </div>

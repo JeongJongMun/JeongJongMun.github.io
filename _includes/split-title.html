@@ -1,0 +1,11 @@
+{%- assign t = include.title -%}
+{%- assign first_char = t | slice: 0 -%}
+{%- if first_char == '[' and t contains '] ' -%}
+  {%- assign prefix = t | split: '] ' | first | append: '] ' -%}
+  {%- if include.series -%}
+    <span class="title-series">{{ prefix | remove_first: '[' | remove: '] ' }}</span>
+  {%- endif -%}
+  {{ t | remove_first: prefix }}
+{%- else -%}
+  {{ t }}
+{%- endif -%}

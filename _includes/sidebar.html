@@ -17,6 +17,7 @@
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
+    {% if site.tabs.size > 0 %}
     <ul class="nav">
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
@@ -38,13 +39,14 @@
         <!-- .nav-item -->
       {% endfor %}
     </ul>
+    {% endif %}
   </nav>
 
   <div class="sidebar-bottom-group">
     {% if site.analytics.goatcounter.id %}
-      <div class="site-hits" title="Today / Total views">
+      <div class="site-hits" title="오늘 / 전체 조회수">
         <i class="far fa-eye fa-fw"></i>
-        <span class="site-hits-label">Views</span>
+        <span class="site-hits-label">조회</span>
         <span class="site-hits-value">
           <span class="site-hits-today" id="site-hits-today"></span>
           <span class="site-hits-sep" aria-hidden="true">/</span>
@@ -55,7 +57,7 @@
 
     <div class="sidebar-bottom d-flex flex-wrap align-items-center">
     {% unless site.theme_mode %}
-      <button type="button" class="btn btn-link nav-link" aria-label="Switch Mode" id="mode-toggle">
+      <button type="button" class="btn btn-link nav-link" aria-label="테마 전환" id="mode-toggle">
         <i class="fas fa-adjust"></i>
       </button>
 

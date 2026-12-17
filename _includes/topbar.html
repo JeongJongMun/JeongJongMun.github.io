@@ -25,7 +25,11 @@
             {% if page.collection == 'tabs' %}
               <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
             {% else %}
-              <span>{{ page.title }}</span>
+              {% assign cat = page.categories | last %}
+              {% if cat %}
+                <span><a href="{{ '/' | relative_url }}?category={{ cat | url_encode }}">{{ site.data.category-labels[cat] | default: cat }}</a></span>
+              {% endif %}
+              <span>{% include split-title.html title=page.title %}</span>
             {% endif %}
           {% endif %}
         {% endfor %}

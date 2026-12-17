@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Page not found"
+title: "페이지를 찾을 수 없습니다"
 permalink: /404.html
 ---
 
@@ -13,3 +13,42 @@ permalink: /404.html
 <a href="{{ site.baseurl }}/">블로그 메인으로 돌아가기</a>
 
 <br/>
+
+<script>
+  /* Pages of the old theme (/categories/, /tags/, /archives/, /about/) were removed: send them to the home filter.
+     Block comments only: compress_html puts this script on one line. */
+  (function ()
+  {
+    const base = '{{ site.baseurl }}';
+    const parts = location.pathname.slice(base.length).split('/').filter(Boolean);
+    const section = parts[0];
+    const name = parts[1];
+
+    if (!['categories', 'tags', 'archives', 'about'].includes(section))
+    {
+      return;
+    }
+
+    let to = base + '/';
+    let value = name;
+
+    try
+    {
+      value = decodeURIComponent(name);
+    }
+    catch (e)
+    {
+    }
+
+    if (name && section === 'categories')
+    {
+      to += '?category=' + encodeURIComponent(value);
+    }
+    else if (name && section === 'tags')
+    {
+      to += '?tag=' + encodeURIComponent(value);
+    }
+
+    location.replace(to);
+  })();
+</script>

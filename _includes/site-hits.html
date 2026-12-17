@@ -16,7 +16,7 @@
 
     /* GoatCounter reads dates in the site's own timezone and has no future
        data, so `start=<today>` alone yields exactly today's count. */
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: '{{ site.timezone }}' });
 
     const read = (url) =>
       fetch(url)

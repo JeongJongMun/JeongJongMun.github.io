@@ -1,113 +1,26 @@
-@use '../abstracts/variables' as v;
 @use '../abstracts/breakpoints' as bp;
 @use '../abstracts/placeholders';
 
-#post-list {
+.home-intro {
   margin-top: 2rem;
 
   @include bp.lg {
     margin-top: 2.5rem;
   }
 
-  .card-wrapper {
-    &:hover {
-      text-decoration: none;
-    }
-
-    &:not(:last-child) {
-      margin-bottom: 1.25rem;
-    }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
   }
 
-  .card {
-    border: 0;
-    background: none;
-
-    %img-radius {
-      border-radius: v.$radius-lg v.$radius-lg 0 0;
-
-      @include bp.md {
-        border-radius: 0 v.$radius-lg v.$radius-lg 0;
-      }
-    }
-
-    .preview-img {
-      @extend %img-radius;
-
-      img {
-        @extend %img-radius;
-      }
-    }
-
-    .card-body {
-      height: 100%;
-      padding: 1rem;
-
-      @include bp.md {
-        padding: 1.75rem 1.75rem 1.25rem;
-      }
-
-      .card-title {
-        @extend %text-clip;
-
-        color: var(--heading-color) !important;
-        font-size: 1.25rem;
-      }
-
-      %muted {
-        color: var(--text-muted-color) !important;
-      }
-
-      .card-text {
-        @include bp.md {
-          display: inherit !important;
-        }
-
-        &.content {
-          @extend %muted;
-
-          p {
-            @extend %text-clip;
-
-            line-height: 1.5;
-            margin: 0;
-          }
-        }
-      }
-
-      .post-meta {
-        @extend %muted;
-
-        i {
-          &:not(:first-child) {
-            margin-left: 1.5rem;
-
-            @include bp.md {
-              margin-left: 1.75rem;
-            }
-          }
-        }
-
-        em {
-          @extend %normal-font-style;
-
-          color: inherit;
-        }
-
-        > div:first-child {
-          display: block;
-
-          @extend %text-ellipsis;
-        }
-      }
-    }
+  p {
+    color: var(--text-muted-color);
+    margin-bottom: 0;
   }
-} /* #post-list */
 
-/* List view is the default; <html data-home-view="card"> switches to cards */
-html:not([data-home-view='card']) #post-list,
-[data-home-view='card'] #post-rows {
-  display: none;
+  + #home-filter {
+    margin-top: 1.5rem;
+  }
 }
 
 #home-filter {
@@ -129,6 +42,12 @@ html:not([data-home-view='card']) #post-list,
   min-width: 0;
 }
 
+.filter-notice {
+  color: var(--text-muted-color);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
 .filter-top {
   display: flex;
   align-items: center;
@@ -136,8 +55,7 @@ html:not([data-home-view='card']) #post-list,
   gap: 0.75rem;
 }
 
-.mode-toggle,
-.view-toggle {
+.mode-toggle {
   display: flex;
   flex: none;
   gap: 0.25rem;
@@ -145,8 +63,7 @@ html:not([data-home-view='card']) #post-list,
 
 .cat-chip,
 .tag-chip,
-.mode-btn,
-.view-btn {
+.mode-btn {
   color: var(--text-muted-color);
   background: none;
   border: 1px solid var(--btn-border-color);
@@ -184,8 +101,20 @@ html:not([data-home-view='card']) #post-list,
   }
 }
 
-.view-btn {
-  padding: 0.2rem 0.5rem;
+.mode-toggle {
+  border: 1px solid var(--btn-border-color);
+  border-radius: 999px;
+  gap: 0;
+  padding: 0.15rem;
+}
+
+.mode-btn {
+  border-color: transparent;
+
+  &[aria-pressed='true'] {
+    background-color: var(--sidebar-hover-bg);
+    border-color: transparent;
+  }
 }
 
 #post-rows {
@@ -246,6 +175,10 @@ html:not([data-home-view='card']) #post-list,
 
     max-width: 35%;
     text-align: right;
+  }
+
+  &[data-filtered] .row-cat {
+    display: none;
   }
 } /* #post-rows */
 
@@ -314,5 +247,31 @@ html:not([data-home-view='card']) #post-list,
     @include bp.lg {
       display: none;
     }
+  }
+}
+
+@include bp.lt(bp.get(sm)) {
+  #post-rows {
+    .row-cat {
+      display: none;
+    }
+
+    a {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      white-space: normal;
+    }
+  }
+
+  .cat-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .cat-chip,
+  .tag-chip {
+    padding: 0.4rem 0.85rem;
   }
 }

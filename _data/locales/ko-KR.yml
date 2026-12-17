@@ -26,12 +26,12 @@ search:
 panel:
   lastmod: 최근 업데이트
   trending_tags: 인기 태그
-  toc: 바로가기
+  toc: 목차
 
 copyright:
   # Shown at the bottom of the post
   license:
-    template: 이 기사는 저작권자의 :LICENSE_NAME 라이센스를 따릅니다.
+    template: 이 글은 :LICENSE_NAME 라이선스를 따릅니다.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
@@ -53,7 +53,7 @@ notification:
 # ----- Posts related labels -----
 
 post:
-  written_by: By
+  written_by: 작성자
   posted: 게시
   updated: 업데이트
   words: 단어
@@ -76,8 +76,8 @@ post:
 # See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
-    strftime: "%Y/%m/%d"
-    dayjs: "YYYY/MM/DD"
+    strftime: "%Y.%m.%d"
+    dayjs: "YYYY.MM.DD"
 
 # categories page
 categories:
